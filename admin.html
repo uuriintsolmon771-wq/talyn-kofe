@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ | Талын кофе</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="index.html">Талын кофе · Админ</a>
+    <div class="tools"><button id="theme" class="nav-btn" aria-label="Dark mode">◐</button><a href="index.html">Сайт руу буцах</a><button id="logout" class="nav-btn" hidden>Гарах</button></div>
+  </nav>
+
+  <form id="login" class="login" hidden>
+    <img src="img/latte.svg" alt="">
+    <h2>Админ нэвтрэх</h2>
+    <label for="password">Нууц үг</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <p id="loginError" role="alert"></p>
+    <button type="submit" class="btn">Нэвтрэх</button>
+  </form>
+
+  <main id="panel" hidden>
+  <div class="stats">
+    <div><span>Бүтээгдэхүүн</span><b id="statProducts">0</b></div>
+    <div><span>Захиалга</span><b id="statOrders">0</b></div>
+    <div><span>Нийт орлого</span><b id="statIncome">0₮</b></div>
+  </div>
+  <section>
+    <p id="mode"></p>
+    <h2>Бүтээгдэхүүн</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Нэр</th><th>Англи нэр</th><th>Үнэ (₮)</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Шинэ бүтээгдэхүүн</h2>
+    <form id="addForm">
+      <input id="newName" placeholder="Нэр" required>
+      <input id="newNameEn" placeholder="Англи нэр" required>
+      <select id="newType" aria-label="Төрөл"><option value="coffee">Кофе</option><option value="tea">Цай</option><option value="food">Амттан</option></select>
+      <input id="newPrice" type="number" min="100" step="100" placeholder="Үнэ" required>
+      <button type="submit">Нэмэх</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Захиалгууд</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Дугаар</th><th>Нэр</th><th>Утас</th><th>Цаг</th><th>Захиалсан зүйл</th><th>Дүн</th></tr></thead>
+      <tbody id="orders"></tbody>
+    </table></div>
+  </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

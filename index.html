@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Талын кофе</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Дээд цэс -->
+  <nav>
+    <a class="logo" href="#">Талын кофе</a>
+    <div class="links">
+      <a href="#menu" data-i18n="navMenu">Цэс</a>
+      <a href="#about" data-i18n="navAbout">Бидний тухай</a>
+      <a href="#hours" data-i18n="navHours">Цагийн хуваарь</a>
+    </div>
+    <div class="tools">
+      <button id="lang" class="nav-btn">EN</button>
+      <button id="theme" class="nav-btn" aria-label="Dark mode">◐</button>
+      <a href="admin.html" data-i18n="admin">Админ</a>
+      <button id="openCart" class="nav-btn"><b data-i18n="cart">Сагс</b> <span id="count">0</span></button>
+    </div>
+  </nav>
+
+  <header>
+    <div>
+      <h1 data-i18n="heroTitle">Өдрөө нэг аяга кофегоор эхэл</h1>
+      <p data-i18n="heroText">Шинэхэн шарсан кофе, гэрийн амттай цай, өглөө жигнэсэн амттан. Урьдчилж захиалаад дараалалгүй аваарай.</p>
+      <a class="btn" href="#menu" data-i18n="heroBtn">Захиалах</a>
+    </div>
+    <img src="img/hero.svg" alt="Уур савссан кофений аяга">
+  </header>
+
+  <section id="menu">
+    <h2 data-i18n="menu">Манай цэс</h2>
+    <input type="search" id="search" placeholder="Бүтээгдэхүүн хайх..." aria-label="Бүтээгдэхүүн хайх">
+    <div class="filters">
+      <button class="active" data-type="all" data-i18n="all">Бүгд</button>
+      <button data-type="coffee" data-i18n="coffee">Кофе</button>
+      <button data-type="tea" data-i18n="tea">Цай</button>
+      <button data-type="food" data-i18n="food">Амттан</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="about">
+    <h2 data-i18n="about">Бидний тухай</h2>
+    <div class="features">
+      <div><h3 data-i18n="f1">Шинэхэн үр</h3><p data-i18n="f1t">Кофегоо долоо хоног бүр шарж бэлтгэнэ.</p></div>
+      <div><h3 data-i18n="f2">Тухтай орчин</h3><p data-i18n="f2t">Үнэгүй Wi-Fi, залгуур бүхий ширээтэй.</p></div>
+      <div><h3 data-i18n="f3">Урьдчилсан захиалга</h3><p data-i18n="f3t">Цагаа сонгоод бэлэн болсон үед нь ирж авна.</p></div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <h2 data-i18n="hours">Цагийн хуваарь</h2>
+    <p data-i18n="week">Даваа–Баасан: 08:00–21:00</p>
+    <p data-i18n="weekend">Бямба, Ням: 10:00–20:00</p>
+  </section>
+
+  <footer data-i18n="footer"></footer>
+
+  <!-- Сагсны цонх -->
+  <aside id="drawer" aria-label="Сагс">
+    <div class="drawer-head"><h2 data-i18n="yourCart">Таны сагс</h2><button id="closeCart" data-i18n="close">Хаах</button></div>
+    <ul id="cart"></ul>
+    <p class="total"><b data-i18n="total">Нийт:</b> <span id="total">0₮</span></p>
+    <form id="orderForm" novalidate>
+      <label for="name" data-i18n="name">Нэр</label>
+      <input id="name" autocomplete="name">
+      <label for="phone" data-i18n="phone">Утасны дугаар (8 оронтой)</label>
+      <input id="phone" inputmode="numeric" autocomplete="tel">
+      <label for="time" data-i18n="time">Ирж авах цаг</label>
+      <input id="time" type="time">
+      <p id="error" role="alert"></p>
+      <button type="submit" class="btn" data-i18n="confirm">Захиалга баталгаажуулах</button>
+    </form>
+    <div id="success" hidden></div>
+    <div id="myOrders" hidden><h3 data-i18n="myOrders">Миний захиалгууд</h3><ul id="myOrderList"></ul></div>
+  </aside>
+  <div id="toast" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

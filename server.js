@@ -86,4 +86,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] + "; charset=utf-8" });
     res.end(content);
   });
-}).listen(3000, "127.0.0.1", () => console.log("http://localhost:3000"));
+}).listen(process.env.PORT || 3000, "0.0.0.0", () => console.log("Сервер аслаа"));
